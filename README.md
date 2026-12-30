@@ -49,13 +49,6 @@ set DATABASE_URL=mysql+pymysql://root:your_password@localhost/pg_hostel_manageme
 python app.py
 ```
 
-The app auto-creates tables and inserts sample data on first run.
-
-## Demo Logins
-
-- Admin: `admin@pg.com` / `admin123`
-- Tenant: `tenant@pg.com` / `tenant123`
-
 ## Project Structure
 
 ```text
