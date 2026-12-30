@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h2>Room Management</h2><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#roomModal"><i class="fa-solid fa-plus"></i> Add Room</button></div>
+<div class="panel table-responsive"><table class="table"><thead><tr><th>Room</th><th>PG</th><th>Floor</th><th>Type</th><th>AC</th><th>Capacity</th><th>Rent</th><th>Status</th><th></th></tr></thead><tbody>
+{% for r in rooms %}
+<tr><td>{{ r.room_number }}</td><td>{{ r.hostel.name }}</td><td>{{ r.floor }}</td><td>{{ r.room_type }}</td><td>{{ r.ac_type }}</td><td>{{ r.occupied_count }}/{{ r.capacity }}</td><td>Rs. {{ r.rent }}</td><td><span class="badge text-bg-{{ 'danger' if r.status == 'Occupied' else 'success' }}">{{ r.status }}</span></td><td class="text-end">
+<button class="btn btn-sm btn-outline-primary edit-room" data-room='{{ {"id":r.id,"hostel_id":r.hostel_id,"room_number":r.room_number,"floor":r.floor,"room_type":r.room_type,"ac_type":r.ac_type,"capacity":r.capacity,"rent":r.rent|string,"status":r.status}|tojson }}' data-bs-toggle="modal" data-bs-target="#roomModal">Edit</button>
+<form class="d-inline" method="post" action="{{ url_for('admin.delete_room', room_id=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger confirm-delete">Delete</button></form></td></tr>
+{% endfor %}
+</tbody></table></div>
+<div class="modal fade" id="roomModal"><div class="modal-dialog"><form class="modal-content" method="post" action="{{ url_for('admin.save_room') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id" id="room-id"><div class="modal-header"><h5>Room</h5></div><div class="modal-body">
+<select class="form-select mb-2" name="hostel_id" id="room-hostel_id" required>{% for h in hostels %}<option value="{{ h.id }}">{{ h.name }}</option>{% endfor %}</select>
+<input class="form-control mb-2" name="room_number" id="room-room_number" placeholder="Room Number" required>
+<input class="form-control mb-2" name="floor" id="room-floor" placeholder="Floor" required>
+<input class="form-control mb-2" name="room_type" id="room-room_type" placeholder="Room Type" required>
+<select class="form-select mb-2" name="ac_type" id="room-ac_type"><option>AC</option><option>Non-AC</option></select>
+<input class="form-control mb-2" type="number" name="capacity" id="room-capacity" placeholder="Capacity" min="1" required>
+<input class="form-control mb-2" type="number" name="rent" id="room-rent" placeholder="Rent" min="0" required>
+<select class="form-select mb-2" name="status" id="room-status"><option>Vacant</option><option>Occupied</option></select>
+</div><div class="modal-footer"><button class="btn btn-primary">Save</button></div></form></div></div>
+{% endblock %}
+

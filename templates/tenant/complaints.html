@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h2>Complaints</h2></div>
+<div class="row g-3"><div class="col-lg-4"><form class="panel" method="post" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input class="form-control mb-2" name="title" placeholder="Complaint title" required><textarea class="form-control mb-2" name="description" placeholder="Describe the issue" required></textarea><input class="form-control mb-2" type="file" name="image" accept="image/*"><button class="btn btn-primary w-100">Raise Complaint</button></form></div><div class="col-lg-8"><div class="panel table-responsive"><table class="table"><thead><tr><th>Title</th><th>Status</th><th>Resolution</th><th>Date</th></tr></thead><tbody>{% for c in complaints %}<tr><td>{{ c.title }}</td><td>{{ c.status }}</td><td>{{ c.resolution or '-' }}</td><td>{{ c.created_at.strftime('%d-%m-%Y') }}</td></tr>{% endfor %}</tbody></table></div></div></div>
+{% endblock %}
+

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h2>Booking History</h2></div>
+<div class="panel table-responsive"><table class="table"><thead><tr><th>Room</th><th>Date</th><th>Status</th><th>Allocated On</th></tr></thead><tbody>{% for b in bookings %}<tr><td>{{ b.room.room_number }}</td><td>{{ b.booking_date.strftime('%d-%m-%Y') }}</td><td>{{ b.status }}</td><td>{{ b.allocated_on.strftime('%d-%m-%Y') if b.allocated_on else '-' }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}
+

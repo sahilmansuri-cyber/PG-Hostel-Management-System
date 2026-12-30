@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h2>Rent Payments</h2></div>
+<div class="panel table-responsive"><table class="table"><thead><tr><th>Month</th><th>Amount</th><th>Status</th><th>Paid On</th><th></th></tr></thead><tbody>
+{% for p in payments %}
+<tr><td>{{ p.month }}</td><td>Rs. {{ p.amount }}</td><td><span class="badge text-bg-{{ 'success' if p.status == 'Paid' else 'warning' }}">{{ p.status }}</span></td><td>{{ p.payment_date.strftime('%d-%m-%Y') if p.payment_date else '-' }}</td><td class="text-end">{% if p.status == 'Pending' %}<form method="post" action="{{ url_for('tenant.pay', payment_id=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-success">Dummy Pay</button></form>{% else %}<a class="btn btn-sm btn-outline-primary" href="{{ url_for('tenant.receipt', payment_id=p.id) }}">Receipt PDF</a>{% endif %}</td></tr>
+{% endfor %}
+</tbody></table></div>    
+{% endblock %}

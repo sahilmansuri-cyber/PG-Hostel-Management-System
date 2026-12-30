@@ -1,0 +1,107 @@
+CREATE DATABASE IF NOT EXISTS pg_hostel_management;
+USE pg_hostel_management;
+
+CREATE TABLE admin (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE hostel (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  address TEXT NOT NULL,
+  city VARCHAR(80) NOT NULL,
+  owner_name VARCHAR(120) NOT NULL,
+  contact_number VARCHAR(20) NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE room (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  hostel_id INT NOT NULL,
+  room_number VARCHAR(30) NOT NULL UNIQUE,
+  floor VARCHAR(20) NOT NULL,
+  room_type VARCHAR(50) NOT NULL,
+  ac_type VARCHAR(20) NOT NULL DEFAULT 'Non-AC',
+  capacity INT NOT NULL CHECK (capacity > 0),
+  rent DECIMAL(10,2) NOT NULL CHECK (rent >= 0),
+  status VARCHAR(20) NOT NULL DEFAULT 'Vacant',
+  FOREIGN KEY (hostel_id) REFERENCES hostel(id) ON DELETE CASCADE
+);
+
+CREATE TABLE tenant (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  mobile VARCHAR(20) NOT NULL UNIQUE,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  aadhaar_number VARCHAR(20) NOT NULL UNIQUE,
+  gender VARCHAR(20) NOT NULL,
+  address TEXT NOT NULL,
+  joining_date DATE,
+  photo VARCHAR(255),
+  room_id INT,
+  is_active BOOLEAN DEFAULT TRUE,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (room_id) REFERENCES room(id) ON DELETE SET NULL
+);
+
+CREATE TABLE staff (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  mobile VARCHAR(20) NOT NULL UNIQUE,
+  role VARCHAR(80) NOT NULL,
+  salary DECIMAL(10,2) NOT NULL DEFAULT 0,
+  joined_on DATE
+);
+
+CREATE TABLE booking (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  tenant_id INT NOT NULL,
+  room_id INT NOT NULL,
+  status VARCHAR(30) NOT NULL DEFAULT 'Pending',
+  booking_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+  allocated_on DATETIME,
+  remarks VARCHAR(255),
+  FOREIGN KEY (tenant_id) REFERENCES tenant(id) ON DELETE CASCADE,
+  FOREIGN KEY (room_id) REFERENCES room(id) ON DELETE CASCADE
+);
+
+CREATE TABLE payment (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  tenant_id INT NOT NULL,
+  room_id INT,
+  amount DECIMAL(10,2) NOT NULL,
+  month VARCHAR(20) NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'Pending',
+  payment_date DATETIME,
+  receipt_number VARCHAR(40) UNIQUE,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (tenant_id) REFERENCES tenant(id) ON DELETE CASCADE,
+  FOREIGN KEY (room_id) REFERENCES room(id) ON DELETE SET NULL
+);
+
+CREATE TABLE complaint (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  tenant_id INT NOT NULL,
+  title VARCHAR(150) NOT NULL,
+  description TEXT NOT NULL,
+  image VARCHAR(255),
+  status VARCHAR(30) NOT NULL DEFAULT 'Pending',
+  resolution TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  resolved_at DATETIME,
+  FOREIGN KEY (tenant_id) REFERENCES tenant(id) ON DELETE CASCADE
+);
+
+CREATE TABLE notice (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(150) NOT NULL,
+  message TEXT NOT NULL,
+  audience VARCHAR(30) NOT NULL DEFAULT 'All',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h2>Admin Dashboard</h2><span>Operational overview</span></div>
+<div class="metric-grid">
+  {% for label, value, icon in [
+    ('Total Rooms', stats.total_rooms, 'fa-door-open'),
+    ('Occupied Rooms', stats.occupied_rooms, 'fa-bed'),
+    ('Vacant Rooms', stats.vacant_rooms, 'fa-key'),
+    ('Total Tenants', stats.total_tenants, 'fa-users'),
+    ('Pending Complaints', stats.pending_complaints, 'fa-circle-exclamation'),
+    ('Monthly Revenue', 'Rs. ' ~ stats.monthly_revenue, 'fa-indian-rupee-sign')
+  ] %}
+  <div class="metric"><i class="fa-solid {{ icon }}"></i><span>{{ label }}</span><strong>{{ value }}</strong></div>
+  {% endfor %}
+</div>
+<div class="row g-3 mt-1">
+  <div class="col-lg-6"><div class="panel"><h5>Room Occupancy</h5><canvas id="occupancyChart" data-values='[{{ stats.occupied_rooms }}, {{ stats.vacant_rooms }}]'></canvas></div></div>
+  <div class="col-lg-6"><div class="panel"><h5>Payment Status</h5><canvas id="paymentChart" data-labels='{{ payment_labels|tojson }}' data-values='{{ payment_values|tojson }}'></canvas></div></div>
+</div>
+{% endblock %}
+

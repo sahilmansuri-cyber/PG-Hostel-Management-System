@@ -1,0 +1,17 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+instance/
+uploads/
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h2>Tenant Dashboard</h2><span>Welcome, {{ current_user.name }}</span></div>
+<div class="metric-grid">
+  <div class="metric"><i class="fa-solid fa-door-open"></i><span>Room</span><strong>{{ current_user.room.room_number if current_user.room else 'Not allocated' }}</strong></div>
+  <div class="metric"><i class="fa-solid fa-calendar-check"></i><span>Booking</span><strong>{{ booking.status if booking else 'No booking' }}</strong></div>
+  <div class="metric"><i class="fa-solid fa-receipt"></i><span>Pending Rent</span><strong>{{ payments|selectattr('status','equalto','Pending')|list|length }}</strong></div>
+</div>
+<div class="row g-3 mt-1"><div class="col-lg-6"><div class="panel"><h5>Recent Payments</h5><table class="table"><tbody>{% for p in payments %}<tr><td>{{ p.month }}</td><td>Rs. {{ p.amount }}</td><td>{{ p.status }}</td></tr>{% endfor %}</tbody></table></div></div><div class="col-lg-6"><div class="panel"><h5>Recent Complaints</h5><table class="table"><tbody>{% for c in complaints %}<tr><td>{{ c.title }}</td><td>{{ c.status }}</td></tr>{% endfor %}</tbody></table></div></div></div>
+{% endblock %}
+

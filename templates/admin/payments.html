@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h2>Rent Payments</h2></div>
+<form class="panel row g-2 mb-3" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="col-md-4"><input class="form-control" name="month" placeholder="Month e.g. July 2026" required></div><div class="col-md-3"><button class="btn btn-primary">Generate Monthly Rent</button></div><div class="col-md-3"><select class="form-select" onchange="location.href='?status='+this.value"><option value="">All Status</option><option {{ 'selected' if status == 'Paid' }}>Paid</option><option {{ 'selected' if status == 'Pending' }}>Pending</option></select></div></form>
+<div class="panel table-responsive"><table class="table"><thead><tr><th>Tenant</th><th>Room</th><th>Month</th><th>Amount</th><th>Status</th><th>Receipt</th></tr></thead><tbody>{% for p in payments %}<tr><td>{{ p.tenant.name }}</td><td>{{ p.tenant.room.room_number if p.tenant.room else '-' }}</td><td>{{ p.month }}</td><td>Rs. {{ p.amount }}</td><td><span class="badge text-bg-{{ 'success' if p.status == 'Paid' else 'warning' }}">{{ p.status }}</span></td><td>{{ p.receipt_number or '-' }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}
+

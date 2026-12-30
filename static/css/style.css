@@ -1,0 +1,193 @@
+:root {
+  --bg: #f5f7fb;
+  --ink: #172033;
+  --muted: #6b7280;
+  --primary: #2454d6;
+  --line: #e5e7eb;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.sidebar {
+  background: #111827;
+  bottom: 0;
+  color: #fff;
+  left: 0;
+  padding: 18px 14px;
+  position: fixed;
+  top: 0;
+  width: 250px;
+  z-index: 10;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.sidebar a {
+  border-radius: 8px;
+  color: #d1d5db;
+  display: block;
+  margin: 4px 0;
+  padding: 10px 12px;
+  text-decoration: none;
+}
+
+.sidebar a:hover {
+  background: #1f2937;
+  color: #fff;
+}
+
+.sidebar i {
+  margin-right: 8px;
+  width: 18px;
+}
+
+.app-main {
+  margin-left: 250px;
+}
+
+.topbar {
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.content {
+  padding: 24px;
+}
+
+.page-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.page-head h2 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.panel,
+.auth-card,
+.metric {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+  padding: 18px;
+}
+
+.metric-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.metric i {
+  color: var(--primary);
+  font-size: 22px;
+}
+
+.metric span {
+  color: var(--muted);
+  display: block;
+  margin-top: 10px;
+}
+
+.metric strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 4px;
+}
+
+.auth-wrap {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.auth-card {
+  max-width: 430px;
+  width: 100%;
+}
+
+.auth-card h1 {
+  font-size: 26px;
+}
+
+.demo-box {
+  background: #eef2ff;
+  border-radius: 8px;
+  color: #3730a3;
+  font-size: 14px;
+  padding: 10px;
+}
+
+.searchbar {
+  display: flex;
+  gap: 8px;
+}
+
+.narrow {
+  max-width: 560px;
+}
+
+.report-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.report-card i {
+  color: var(--primary);
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.room-card strong {
+  color: var(--primary);
+}
+
+.empty-state {
+  background: #fff;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 40px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  .topbar,
+  .page-head,
+  .searchbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+

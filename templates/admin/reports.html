@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h2>Reports</h2><span>Download PDF or Excel</span></div>
+<div class="report-grid">
+{% for key, label, icon in [('occupancy','Occupancy Report','fa-bed'),('revenue','Monthly Revenue','fa-chart-column'),('pending','Pending Payments','fa-clock'),('complaints','Complaint Report','fa-headset')] %}
+<div class="panel report-card"><i class="fa-solid {{ icon }}"></i><h5>{{ label }}</h5><a class="btn btn-outline-danger btn-sm" href="{{ url_for('admin.export_report', kind=key, fmt='pdf') }}">PDF</a><a class="btn btn-outline-success btn-sm" href="{{ url_for('admin.export_report', kind=key, fmt='xlsx') }}">Excel</a></div>
+{% endfor %}
+</div>
+{% endblock %}

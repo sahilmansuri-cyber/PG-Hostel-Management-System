@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h2>Booking Requests</h2></div>
+<div class="panel table-responsive"><table class="table"><thead><tr><th>Tenant</th><th>Room</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody>
+{% for b in bookings %}
+<tr><td>{{ b.tenant.name }}</td><td>{{ b.room.room_number }} ({{ b.room.occupied_count }}/{{ b.room.capacity }})</td><td>{{ b.booking_date.strftime('%d-%m-%Y') }}</td><td><span class="badge text-bg-info">{{ b.status }}</span></td><td class="text-end">
+{% if b.status == 'Pending' %}<form class="d-inline" method="post" action="{{ url_for('admin.update_booking', booking_id=b.id, status='Approved') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-success">Approve</button></form><form class="d-inline" method="post" action="{{ url_for('admin.update_booking', booking_id=b.id, status='Rejected') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-danger">Reject</button></form>{% endif %}
+</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endblock %}
+

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h2>My Profile</h2></div>
+<form class="panel narrow" method="post" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input class="form-control mb-2" name="name" value="{{ current_user.name }}" required>
+<input class="form-control mb-2" name="mobile" value="{{ current_user.mobile }}" required>
+<input class="form-control mb-2" value="{{ current_user.email }}" disabled>
+<select class="form-select mb-2" name="gender"><option {{ 'selected' if current_user.gender == 'Male' }}>Male</option><option {{ 'selected' if current_user.gender == 'Female' }}>Female</option><option {{ 'selected' if current_user.gender == 'Other' }}>Other</option></select>
+<textarea class="form-control mb-2" name="address">{{ current_user.address }}</textarea>
+<input class="form-control mb-2" type="file" name="photo" accept="image/*">
+<input class="form-control mb-3" type="password" name="password" placeholder="New password (optional)">
+<button class="btn btn-primary">Update Profile</button>
+</form>
+{% endblock %}
+

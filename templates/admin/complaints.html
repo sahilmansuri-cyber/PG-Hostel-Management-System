@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h2>Complaints</h2></div>
+<div class="panel table-responsive"><table class="table"><thead><tr><th>Tenant</th><th>Title</th><th>Description</th><th>Status</th><th>Resolution</th><th></th></tr></thead><tbody>
+{% for c in complaints %}
+<tr><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ c.id }}"><td>{{ c.tenant.name }}</td><td>{{ c.title }}</td><td>{{ c.description }}</td><td><select class="form-select form-select-sm" name="status"><option {{ 'selected' if c.status=='Pending' }}>Pending</option><option {{ 'selected' if c.status=='In Progress' }}>In Progress</option><option {{ 'selected' if c.status=='Resolved' }}>Resolved</option></select></td><td><input class="form-control form-control-sm" name="resolution" value="{{ c.resolution or '' }}"></td><td><button class="btn btn-sm btn-primary">Update</button></td></form></tr>
+{% endfor %}
+</tbody></table></div>
+{% endblock %}
+
